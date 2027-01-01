@@ -1,0 +1,40 @@
+{
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kia6918/barkbyborders-toolkits.git",
+    "directory": "packages/input-helpers"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "name": "@barkbyborders/input-helpers",
+  "version": "0.1.0",
+  "description": "Parse string inputs.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && vitest run",
+    "type-check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "7.0.2",
+    "vitest": "4.0.18"
+  }
+}
