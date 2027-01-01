@@ -19,3 +19,21 @@ jobs:
       - run: corepack enable pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm verify
+      - name: Check the browser adapter in Chromium
+        working-directory: packages/playwright-testing
+        run: |
+          pnpm exec tsc -p test/tsconfig.json
+          pnpm exec playwright install --with-deps --only-shell chromium
+          pnpm exec playwright test --config test/playwright.config.mjs
+
+  darwin-processes:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .node-version
+      - run: corepack enable pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @barkbyborders/playwright-testing build
+      - run: node --test packages/playwright-testing/test/contracts.contract.mjs
