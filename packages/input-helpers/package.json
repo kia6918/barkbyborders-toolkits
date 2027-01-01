@@ -23,7 +23,7 @@
     "access": "public"
   },
   "name": "@barkbyborders/input-helpers",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Parse string inputs.",
   "engines": {
     "node": ">=22"
