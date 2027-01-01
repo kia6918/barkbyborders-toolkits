@@ -5,13 +5,13 @@
   "packageManager": "pnpm@11.21.0",
   "type": "module",
   "scripts": {
-    "build": "pnpm --filter @barkbyborders/localization build",
+    "build": "node scripts/workspace.mjs build",
     "changeset": "changeset",
     "lint": "eslint '**/*.ts'",
-    "pack:check": "cd packages/localization && npm pack --dry-run --ignore-scripts",
+    "pack:check": "node scripts/workspace.mjs pack:check",
     "release": "changeset publish",
-    "test": "pnpm --filter @barkbyborders/localization test",
-    "type-check": "pnpm --filter @barkbyborders/localization type-check",
+    "test": "node scripts/workspace.mjs test && node --test packages/playwright-testing/test/*.contract.mjs",
+    "type-check": "node scripts/workspace.mjs type-check",
     "verify": "pnpm lint && pnpm type-check && pnpm test && pnpm build && pnpm pack:check",
     "version:changeset": "changeset version"
   },
