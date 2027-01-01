@@ -28,7 +28,7 @@
     "access": "public"
   },
   "name": "@barkbyborders/playwright-testing",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Isolate local HTTP fixtures and clean up test resources.",
   "engines": {
     "node": ">=22"
